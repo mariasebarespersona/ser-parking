@@ -1,0 +1,16 @@
+services:
+  api:
+    build: ./api
+    env_file: ./api/.env            # <— use the api env file
+    ports: ["8000:8000"]
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
+
+  web:
+    build: ./web
+    env_file: ./web/.env.local      # <— use the web env file
+    ports: ["3003:3000"]            # dev server listens on 3000 inside
+    command: npm run dev
+
+  redis:
+    image: redis:7-alpine
+    ports: ["6379:6379"]
